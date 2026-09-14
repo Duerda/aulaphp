@@ -1,0 +1,21 @@
+Fonte: https://www.invertexto.com/etecmarcio
+
+Padrão de métodos observado em CategoriaController:
+
+public function salvar(): bool
+public function alterar(): bool
+public function excluir(int $id): bool
+public function listar(): array
+
+Métodos DAO relacionados:
+
+public function excluir(int $id): bool
+public function listar(): array
+public function consultarPorID(int $id): ?Categoria
+public function salvar(Categoria $categoria): bool
+
+Aplicação realizada neste projeto:
+
+ClienteController: salvar(), alterar(), excluir(), listar(), consultarPorId().
+FornecedorController: salvar(), alterar(), excluir(), listar(), consultarPorId().
+ClienteDAO e FornecedorDAO: salvar(), consultarPorId(), listar() e excluir().

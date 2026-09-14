@@ -1,5 +1,6 @@
-    <div class="alert alert-primary" role="alert">
-        Excluído com sucesso
-    </div>
-
-    <meta http-equiv="refresh" CONTENT="0.2;URL=?p=estados">
+<?php
+require_once __DIR__ . '/../../controller/FornecedorController.php';
+$id = (int) filter_input(INPUT_GET, 'id');
+$sucesso = $id > 0 && (new FornecedorController())->excluir($id);
+header('Location: ?p=fornecedor&mensagem=' . ($sucesso ? 'excluido' : 'erro'));
+exit;
